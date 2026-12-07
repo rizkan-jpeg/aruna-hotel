@@ -4,7 +4,7 @@ A website for **Aruna Hotel**, a fictional seaside hotel: room catalogue, facili
 
 ![Screenshot](docs/desktop-01-home.png)
 
-**Live demo:** not deployed yet. GitHub Pages is planned.
+**Live demo:** [https://rizkan-jpeg.github.io/aruna-hotel/](https://rizkan-jpeg.github.io/aruna-hotel/)
 
 ## Features
 
@@ -25,7 +25,7 @@ HTML · CSS · vanilla JavaScript · Google Fonts (Cormorant Garamond, Jost). Th
 ## Run locally
 
 ```bash
-git clone https://github.com/<your-username>/aruna-hotel.git
+git clone https://github.com/rizkan-jpeg/aruna-hotel.git
 cd aruna-hotel
 python3 -m http.server 8000
 ```
