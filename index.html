@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aruna Hotel — A Quiet Retreat by the Sea</title>
+<meta name="description" content="Aruna Hotel is a fictional seaside hotel concept: rooms, facilities and a simulated reservation flow.">
+<meta name="theme-color" content="#23261f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="head" id="head">
+  <nav class="wrap nav" aria-label="Main">
+    <ul class="side left"><li><a href="#rooms">Rooms</a></li><li><a href="#stay">The stay</a></li></ul>
+    <a class="logo" href="#"><span class="sun" aria-hidden="true"></span>ARUNA<small>Hotel · Est. 2019</small></a>
+    <ul class="side right"><li><a href="#mine">My reservations</a></li><li><button class="btn-book" data-open-booking>Book a stay</button></li></ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1610641818989-c2051b5e2cfd?w=2200&q=80&auto=format&fit=crop" alt="Swimming pool framed by palm trees" fetchpriority="high">
+  <div class="hero-txt">
+    <p class="over">A quiet retreat by the sea</p>
+    <h1>Slow mornings,<br><i>salt-warm</i> evenings.</h1>
+  </div>
+  <form class="bar" id="search-bar" aria-label="Check availability">
+    <div class="f"><label for="b-in">Check-in</label><input id="b-in" type="date" required></div>
+    <div class="f"><label for="b-out">Check-out</label><input id="b-out" type="date" required></div>
+    <div class="f"><label for="b-guests">Guests</label><select id="b-guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></div>
+    <button type="submit">Check availability</button>
+  </form>
+</section>
+
+<section class="intro wrap">
+  <p class="over center">Welcome to Aruna</p>
+  <p class="lead reveal">Twenty-four rooms set between a palm garden and the sea. No crowds, no noise — only long breakfasts, a saltwater pool and evenings that end in the courtyard.</p>
+  <ul class="numbers reveal"><li><b>24</b>rooms &amp; villas</li><li><b>3 min</b>walk to the beach</li><li><b>4.9</b>average guest rating*</li></ul>
+</section>
+
+<section class="rooms wrap" id="rooms">
+  <div class="sec-head"><p class="over">Stay</p><h2>Rooms &amp; villas</h2><p class="avail-note" id="avail-note" aria-live="polite"></p></div>
+  <div class="room-list" id="room-list"></div>
+</section>
+
+<section class="stay" id="stay">
+  <div class="wrap stay-grid">
+    <div class="stay-copy">
+      <p class="over light">The stay</p>
+      <h2>Everything you need, nothing you don’t.</h2>
+      <ul class="fac">
+        <li><b>Saltwater pool</b><span>Open 07.00–21.00, towels and loungers included</span></li>
+        <li><b>Breakfast in the courtyard</b><span>Local and continental, served until 11.00</span></li>
+        <li><b>Airport &amp; harbour transfer</b><span>On request, arranged at booking</span></li>
+        <li><b>Quiet hours</b><span>From 22.00 — the garden belongs to the crickets</span></li>
+        <li><b>Fast Wi-Fi</b><span>Throughout the property, including the pool deck</span></li>
+      </ul>
+    </div>
+    <div class="stay-pics">
+      <img class="p1 reveal" src="https://images.unsplash.com/photo-1596178060810-72f53ce9a65c?w=900&q=80&auto=format&fit=crop" alt="Lounge chairs beside a swimming pool" loading="lazy">
+      <img class="p2 reveal" src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=700&q=80&auto=format&fit=crop" alt="Wooden table and chairs on a deck" loading="lazy">
+      <img class="p3 reveal" src="https://images.unsplash.com/photo-1621293954908-907159247fc8?w=700&q=80&auto=format&fit=crop" alt="Hotel lobby with designer furniture" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="mine wrap" id="mine">
+  <div class="sec-head"><p class="over">Manage</p><h2>My reservations</h2><p class="sub">Reservations made on this device. This is a demo — no payment is taken and no booking is real.</p></div>
+  <div id="my-list" class="my-list"></div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <a class="logo" href="#"><span class="sun" aria-hidden="true"></span>ARUNA<small>Hotel</small></a>
+    <p>Aruna Hotel is a fictional hotel created for a web development portfolio by Rizkan Aziz. Photos from Unsplash (Unsplash License) are illustrative.</p>
+    <p class="small">*Rating is sample data.</p>
+  </div>
+</footer>
+
+<!-- Booking dialog -->
+<dialog id="booking" aria-labelledby="bk-title">
+  <form method="dialog" class="x"><button aria-label="Close">✕</button></form>
+  <div class="bk">
+    <div class="bk-main">
+      <p class="over">Reservation</p>
+      <h2 id="bk-title">Book your stay</h2>
+      <div id="bk-done" hidden></div>
+      <form id="bk-form" novalidate>
+        <div class="grid">
+          <div class="f full"><label for="r-room">Room</label><select id="r-room" name="room"></select></div>
+          <div class="f"><label for="r-in">Check-in</label><input id="r-in" name="in" type="date"><small class="err"></small></div>
+          <div class="f"><label for="r-out">Check-out</label><input id="r-out" name="out" type="date"><small class="err"></small></div>
+          <div class="f"><label for="r-guests">Guests</label><select id="r-guests" name="guests"></select><small class="err"></small></div>
+          <div class="f"><label for="r-name">Full name</label><input id="r-name" name="name" autocomplete="name"><small class="err"></small></div>
+          <div class="f full"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email"><small class="err"></small></div>
+          <div class="f full"><label for="r-note">Requests <span>(optional)</span></label><textarea id="r-note" name="note" rows="2" placeholder="Late arrival, extra pillow…"></textarea></div>
+        </div>
+        <p class="form-err" id="bk-err" role="alert"></p>
+        <button class="btn-book wide" type="submit">Confirm reservation</button>
+        <p class="tiny">Demo only — nothing is charged or sent.</p>
+      </form>
+    </div>
+    <aside class="bk-sum" id="bk-sum" aria-live="polite"></aside>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
